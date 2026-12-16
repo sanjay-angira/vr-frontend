@@ -418,23 +418,11 @@
   }
 }
 
-.place-order-flow .sticky-summary {
-  position: sticky;
-  top: 5.5rem;
-  align-self: start;
-}
-
 @media (max-width: 960px) {
   .place-order-flow .add-cart-sec.place-order-grid {
     grid-template-columns: 1fr;
   }
 
-  .place-order-flow .sticky-summary {
-    position: static;
-  }
-}
-
-@media (max-width: 860px) {
   .place-order-flow .sticky-summary {
     position: static;
   }
