@@ -103,15 +103,6 @@
    Catalog: /products and /category/[slug]
    ========================================================================== */
 
-/* Page rhythm: banner -> heading gets room to breathe; grid -> description
-   and description -> footer share one section gap. */
-.vt-shop {
-  background: var(--vt-ivory);
-  color: var(--vt-ink);
-  padding-top: clamp(1.75rem, 3vw, 1.5rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
 .vt-shop-head {
   margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   padding-bottom: clamp(1rem, 2vw, 1.4rem);
