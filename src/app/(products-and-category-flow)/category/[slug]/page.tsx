@@ -45,9 +45,7 @@ export default async function CategoryShopPage({
 
   return (
     <>
-      <div>
-        <HeroBannerSection banners={[categoryRes.data]} />
-      </div>
+      <HeroBannerSection banners={[categoryRes.data]} />
       <JsonLd data={[
         getCollectionPageSchema({
           name: category.name,
