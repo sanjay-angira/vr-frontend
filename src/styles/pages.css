@@ -108,7 +108,7 @@
 .vt-shop {
   background: var(--vt-ivory);
   color: var(--vt-ink);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: clamp(1.75rem, 3vw, 1.5rem);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -2176,11 +2176,8 @@
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.vt-categories-page .categories-page__title {
-  color: var(--vt-ink);
-}
 
-.vt-categories-page .categories-page__subtitle,
+.vt-categories-page ,
 .vt-categories-page .categories-page__count {
   color: var(--vt-muted);
 }
@@ -2201,10 +2198,6 @@
   margin-bottom: 0;
 }
 
-.vt-categories-page .categories-page__title {
-  margin: 0;
-  color: var(--vt-ink);
-}
 
 .vt-categories-page .vt-head__aside {
   text-align: left;

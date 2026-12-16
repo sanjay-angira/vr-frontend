@@ -811,16 +811,6 @@
     padding-top: 1rem;
   }
 
-  /* ---------- Catalog (/products, /category/[slug]) ---------- */
-
-  .vt-shop .vt-shop-head {
-    margin-bottom: 0.75rem;
-  }
-
-  .vt-shop .vt-shop-head__title {
-    font-size: 1.7rem;
-    line-height: 1.1;
-  }
 
   .vt-shop .vt-shop-tools {
     display: flex;

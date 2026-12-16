@@ -22,6 +22,8 @@ export default async function CategoriesPage() {
 
   return (
     <>
+      <HeroBannerSection banners={banners} />
+
       <JsonLd
         data={[
           getCollectionPageSchema({
@@ -37,9 +39,6 @@ export default async function CategoriesPage() {
           ]),
         ]}
       />
-      <div className="vt-categories-banner container">
-        <HeroBannerSection banners={banners} />
-      </div>
       <CategoriesPageContent categories={categoriesData.rows} />
     </>
   );

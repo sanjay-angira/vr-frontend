@@ -33,7 +33,7 @@ input, select, textarea, button {
 
 /* ---------- Editorial: section headings ---------- */
 
-.vt-title, .vt-journal__title, .section-title, .blogs-page__title, .categories-page__title, .product-reviews-title, .about-section h2, .about-cta h2, :is(.vt-home, .vt-cards) .home-product-section .section-title {
+.vt-title, .vt-journal__title, .section-title, .blogs-page__title, .product-reviews-title, .about-section h2, .about-cta h2, :is(.vt-home, .vt-cards) .home-product-section .section-title {
   font-family: var(--font-editorial);
   font-size: var(--fs-section);
   font-weight: 400;
