@@ -165,15 +165,13 @@ export default async function HomePageContent() {
     <div className="vt-home">
       <JsonLd data={getWebSiteSchema()} />
       <HeroBannerSection banners={banners} />
-      <HomeCategorySection categories={categories} />
+      <HomeCategorySection categories={categories} featuredProducts={catalogue} />
 
       {/* <div className="vt-hero">
         <div className="container">
           <HomePromiseStrip />
         </div>
       </div> */}
-
-
       <HomeMarquee />
 
       {featuredTabs.length ? (
