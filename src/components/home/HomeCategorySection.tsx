@@ -5,11 +5,6 @@ import type { Category } from "@/services/categoryService";
 import { buildShopHref } from "@/utils/shopFilterUrl";
 import { HomeSectionHeader } from "./HomeSectionHeader";
 
-function countLabel(count?: number) {
-  if (!count || count < 1) return null;
-  return `${count} ${count === 1 ? "product" : "products"}`;
-}
-
 export function HomeCategorySection({ categories }: { categories: Category[] }) {
   const items = categories.filter((category) => category.slug?.trim());
   if (items.length === 0) return null;
@@ -19,20 +14,19 @@ export function HomeCategorySection({ categories }: { categories: Category[] }) 
       <div className="container">
         <HomeSectionHeader
           id="vt-categories-title"
-          eyebrow="Shop by category"
+          // eyebrow="Shop by category"
           title={
             <>
-              Shop Indian <em>Groceries Online</em>
+              Shop by <em>Category</em>
             </>
           }
-          description="Explore authentic Indian spices, sweets, dry fruits, snacks and everyday essentials."
+          // description="Explore authentic Indian spices, sweets, dry fruits, snacks and everyday essentials."
           action={{ href: "/categories", label: "All categories" }}
         />
 
         <ul className="vt-categories__grid">
           {items.map((category) => {
             const slug = category.slug.trim();
-            const count = countLabel(category.productCount);
             const icon = category.categoryIcon || "";
             return (
               <li key={category.id}>
@@ -56,10 +50,11 @@ export function HomeCategorySection({ categories }: { categories: Category[] }) 
                       </span>
                     )}
                   </span>
-                  <span className="vt-category__name">{category.name}</span>
-                  <span className="vt-category__meta">
-                    {count ?? "Explore"}
-                    <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                  <span className="vt-category__footer">
+                    <span className="vt-category__name">{category.name}</span>
+                    <span className="vt-category__arrow">
+                      <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </span>
                   </span>
                 </Link>
               </li>

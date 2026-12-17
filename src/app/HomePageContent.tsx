@@ -9,7 +9,7 @@ import { RecentlyViewedSection } from "@/components/sections/RecentlyViewedSecti
 import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
 import { getWebSiteSchema } from "@/lib/schema";
 import { HomePromiseStrip } from "@/components/home/HomePromiseStrip";
-import { HomeCategorySection } from "@/components/home/HomeCategoryShelf";
+import { HomeCategorySection } from "@/components/home/HomeCategorySection";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import {
