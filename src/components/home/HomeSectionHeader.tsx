@@ -49,7 +49,7 @@ export function HomeSectionHeader({
     >
       <div>
         <p className="vt-eyebrow">
-          <FeatherEye className="vt-eyebrow__mark" />
+          {/* <FeatherEye className="vt-eyebrow__mark" /> */}
           {eyebrow}
         </p>
         <h2 id={id} className="vt-title">

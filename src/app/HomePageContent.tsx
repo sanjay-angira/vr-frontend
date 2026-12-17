@@ -166,11 +166,11 @@ export default async function HomePageContent() {
       <JsonLd data={getWebSiteSchema()} />
       <HeroBannerSection banners={banners} />
 
-      <div className="vt-hero">
+      {/* <div className="vt-hero">
         <div className="container">
           <HomePromiseStrip />
         </div>
-      </div>
+      </div> */}
 
       <HomeCategoryShelf categories={categories} />
 

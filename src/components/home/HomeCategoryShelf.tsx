@@ -15,17 +15,17 @@ export function HomeCategoryShelf({ categories }: { categories: Category[] }) {
   if (items.length === 0) return null;
 
   return (
-    <section className="vt-section vt-categories" aria-labelledby="vt-categories-title">
+    <section className="vt-categories" aria-labelledby="vt-categories-title">
       <div className="container">
         <HomeSectionHeader
           id="vt-categories-title"
           eyebrow="Shop by category"
           title={
             <>
-              Shop the pantry, <em>aisle by aisle</em>
+              Shop Indian <em>Groceries Online</em>
             </>
           }
-          description="Explore authentic Indian spices, sweets, dry fruits, snacks and everyday kitchen essentials, all in one place."
+          description="Explore authentic Indian spices, sweets, dry fruits, snacks and everyday essentials."
           action={{ href: "/categories", label: "All categories" }}
         />
 
