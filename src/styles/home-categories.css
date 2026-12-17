@@ -145,7 +145,7 @@
 }
 
 .vt-category-products {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1rem, 3vw, 2.5rem);
 }
 
 .vt-category-products__heading {
