@@ -284,68 +284,6 @@
     line-height: 1.55;
   }
 
-  /* Shop by category: swipeable row of the desktop temple-arch cards */
-  .vt-home .vt-categories__grid {
-    display: flex;
-    gap: 0.85rem;
-    margin-inline: -16px;
-    padding: 0.4rem 16px 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: 16px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .vt-home .vt-categories__grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .vt-home .vt-categories__grid > li {
-    flex: 0 0 36%;
-    min-width: 0;
-    scroll-snap-align: start;
-  }
-
-  .vt-home .vt-category {
-    gap: 0.35rem;
-    transition: transform 0.15s ease;
-  }
-
-  .vt-home .vt-category:active {
-    transform: scale(0.97);
-  }
-
-  .vt-home .vt-category__arch {
-    aspect-ratio: 5 / 6;
-    margin-bottom: 0.55rem;
-    border-radius: 999px 999px var(--vt-radius-sm) var(--vt-radius-sm);
-  }
-
-  .vt-home .vt-category__arch::after {
-    inset: 6px;
-  }
-
-  .vt-home .vt-category__icon {
-    width: 64%;
-  }
-
-  .vt-home .vt-category__name {
-    font-size: 1.1rem;
-    line-height: 1.1;
-  }
-
-  .vt-home .vt-category__meta {
-    font-size: 0.72rem;
-  }
-
-  .vt-home .vt-category__meta svg {
-    display: inline-block;
-    opacity: 1;
-    transform: none;
-  }
-
   /* Reviews: swipeable cards with a glimpse of the next one */
   .vt-home .vt-reviews__layout {
     display: flex;
@@ -398,11 +336,6 @@
 
   .vt-home .vt-journal .vt-article__media {
     aspect-ratio: 16 / 10;
-  }
-
-  /* Same-background neighbours: don't stack two section paddings. */
-  .vt-home .vt-categories {
-    padding-top: 1.5rem;
   }
 
   .vt-home .vt-journal {
@@ -1089,10 +1022,6 @@
 
   :is(.vt-home, .vt-cards) .product-card .add-to-cart-btn svg {
     display: none;
-  }
-
-  .vt-home .vt-categories__grid > li {
-    flex-basis: 42%;
   }
 
 }

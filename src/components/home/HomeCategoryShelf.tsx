@@ -10,12 +10,12 @@ function countLabel(count?: number) {
   return `${count} ${count === 1 ? "product" : "products"}`;
 }
 
-export function HomeCategoryShelf({ categories }: { categories: Category[] }) {
+export function HomeCategorySection({ categories }: { categories: Category[] }) {
   const items = categories.filter((category) => category.slug?.trim());
   if (items.length === 0) return null;
 
   return (
-    <section className="vt-categories" aria-labelledby="vt-categories-title">
+    <section className="vt-home-categories" aria-labelledby="vt-categories-title">
       <div className="container">
         <HomeSectionHeader
           id="vt-categories-title"

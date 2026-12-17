@@ -9,7 +9,7 @@ import { RecentlyViewedSection } from "@/components/sections/RecentlyViewedSecti
 import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
 import { getWebSiteSchema } from "@/lib/schema";
 import { HomePromiseStrip } from "@/components/home/HomePromiseStrip";
-import { HomeCategoryShelf } from "@/components/home/HomeCategoryShelf";
+import { HomeCategorySection } from "@/components/home/HomeCategoryShelf";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import {
@@ -165,6 +165,7 @@ export default async function HomePageContent() {
     <div className="vt-home">
       <JsonLd data={getWebSiteSchema()} />
       <HeroBannerSection banners={banners} />
+      <HomeCategorySection categories={categories} />
 
       {/* <div className="vt-hero">
         <div className="container">
@@ -172,7 +173,6 @@ export default async function HomePageContent() {
         </div>
       </div> */}
 
-      <HomeCategoryShelf categories={categories} />
 
       <HomeMarquee />
 

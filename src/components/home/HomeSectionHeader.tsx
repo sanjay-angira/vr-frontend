@@ -40,7 +40,7 @@ export function HomeSectionHeader({
   title,
   description,
   action,
-  tone = "light",
+  tone = "dark",
   align = "split",
 }: HomeSectionHeaderProps) {
   return (

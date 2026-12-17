@@ -14,18 +14,6 @@ export function HomePageSkeleton() {
       <div className="container" aria-hidden="true">
         <HeroBannerSkeleton />
 
-        <div className="vt-skel__promises">
-          {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="vt-skel__promise">
-              <span className="vt-skel__dot vt-skel__shine" />
-              <span className="vt-skel__lines">
-                <span className="vt-skel__line vt-skel__shine" />
-                <span className="vt-skel__line vt-skel__line--short vt-skel__shine" />
-              </span>
-            </div>
-          ))}
-        </div>
-
         <div className="vt-skel__head">
           <span className="vt-skel__line vt-skel__line--eyebrow vt-skel__shine" />
           <span className="vt-skel__line vt-skel__line--title vt-skel__shine" />
