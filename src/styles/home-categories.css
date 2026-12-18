@@ -164,7 +164,13 @@
 }
 
 .vt-category-products__slider.vt-rail .home-section-slider__track {
-  grid-auto-columns: calc((100% - 1.25rem) / 2);
+  grid-auto-columns: calc((100% - 5rem) / 5);
+}
+
+@media (max-width: 1199px) {
+  .vt-category-products__slider.vt-rail .home-section-slider__track {
+    grid-auto-columns: calc((100% - 1.25rem) / 2);
+  }
 }
 
 @media (max-width: 1099px) {
