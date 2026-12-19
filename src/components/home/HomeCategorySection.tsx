@@ -46,12 +46,10 @@ export function HomeCategorySection({
             action={{ href: "/categories", label: "All categories" }}
           />
 
-          <ul
-            className="vt-categories__grid"
-            aria-label="Filter featured products by category"
-          >
-            <li>
+          <HomeSectionSlider label="Categories" className="vt-category-slider">
+            {[
               <button
+                key="all"
                 type="button"
                 className={`vt-category${selectedCategorySlug === null ? " is-selected" : ""}`}
                 aria-label="Show all featured products"
@@ -70,15 +68,14 @@ export function HomeCategorySection({
                     <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </span>
                 </span>
-              </button>
-            </li>
-            {items.map((category) => {
-              const slug = category.slug.trim().toLowerCase();
-              const selected = selectedCategorySlug === slug;
-              const icon = category.categoryIcon || "";
-              return (
-                <li key={category.id}>
+              </button>,
+              ...items.map((category) => {
+                const slug = category.slug.trim().toLowerCase();
+                const selected = selectedCategorySlug === slug;
+                const icon = category.categoryIcon || "";
+                return (
                   <button
+                    key={category.id}
                     type="button"
                     className={`vt-category${selected ? " is-selected" : ""}`}
                     aria-pressed={selected}
@@ -107,10 +104,10 @@ export function HomeCategorySection({
                       </span>
                     </span>
                   </button>
-                </li>
-              );
-            })}
-          </ul>
+                );
+              }),
+            ]}
+          </HomeSectionSlider>
         </div>
       ) : null}
 

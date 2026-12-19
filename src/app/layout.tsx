@@ -14,7 +14,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
 import "./globals.css";
-
+import Script from "next/script";
 export const dynamic = "force-dynamic";
 
 /* Editorial headings */
@@ -47,6 +47,10 @@ export const metadata: Metadata = {
   description: home.description,
   keywords: home.keywords,
   applicationName: SITE_NAME,
+  other: {
+    "google-adsense-account": "ca-pub-9990901854032867",
+  },
+
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -84,7 +88,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${unna.variable} ${poppins.variable} h-full antialiased`}>
       <body className="website-layout min-h-full flex flex-col">
-        <script
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9990901854032867"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
+        <Script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationLd),
