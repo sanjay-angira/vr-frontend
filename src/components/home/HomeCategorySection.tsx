@@ -22,9 +22,9 @@ export function HomeCategorySection({
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(null);
   const visibleProducts = selectedCategorySlug
     ? featuredProducts.filter(
-        (product) =>
-          product.categorySlug.trim().toLowerCase() === selectedCategorySlug,
-      )
+      (product) =>
+        product.categorySlug.trim().toLowerCase() === selectedCategorySlug,
+    )
     : featuredProducts;
 
   if (items.length === 0 && featuredProducts.length === 0) return null;
@@ -38,12 +38,14 @@ export function HomeCategorySection({
         <div className="container">
           <HomeSectionHeader
             id="vt-categories-title"
+            eyebrow="EXPLORE OUR COLLECTION"
             title={
               <>
-                Shop by <em>Category</em>
+                Shop Organic Groceries by <em>Category</em>
               </>
             }
-            action={{ href: "/categories", label: "All categories" }}
+            description="Explore premium groceries, pure ghee, spices, dry fruits, grains and traditional sweets."
+            action={{ href: "/categories", label: "Explore All Categories" }}
           />
 
           <HomeSectionSlider label="Categories" className="vt-category-slider">

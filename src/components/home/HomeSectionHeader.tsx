@@ -48,10 +48,10 @@ export function HomeSectionHeader({
       className={`vt-head vt-head--${align}${tone === "dark" ? " vt-head--dark" : ""}`}
     >
       <div>
-        {/* <p className="vt-eyebrow">
+        <p className="vt-eyebrow">
           <FeatherEye className="vt-eyebrow__mark" />
           {eyebrow}
-        </p> */}
+        </p>
         <h2 id={id} className="vt-title">
           {title}
         </h2>
