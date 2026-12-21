@@ -206,6 +206,25 @@
   line-height: 1.1;
 }
 
+.vt-category-products__slider .home-section-slider__controls {
+  position: absolute;
+  z-index: 2;
+  inset: 30% 0 auto;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.vt-category-products__slider .home-section-slider__arrow {
+  pointer-events: auto;
+}
+
+.vt-category-products__slider {
+  position: relative;
+}
+
 .vt-category-products__empty {
   padding: 2rem 1rem;
   color: var(--vt-muted);
