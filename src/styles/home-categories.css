@@ -249,6 +249,26 @@
   }
 }
 
+@media (max-width: 899px) {
+  .vt-home-categories > .container > .vt-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.6rem;
+  }
+
+  .vt-home-categories .vt-title {
+    text-wrap: balance;
+  }
+
+  .vt-home-categories > .container > .vt-head__aside {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+    width: 100%;
+  }
+}
+
 @media (max-width: 767px) {
   .vt-category-slider .home-section-slider__controls {
     display: none;
