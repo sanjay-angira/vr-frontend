@@ -810,6 +810,25 @@
   min-width: 0;
 }
 
+.vt-bestsellers__rail .vt-rail {
+  position: relative;
+}
+
+.vt-bestsellers__rail .vt-rail .home-section-slider__controls {
+  position: absolute;
+  z-index: 2;
+  inset: 30% 0 auto;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.vt-bestsellers__rail .vt-rail .home-section-slider__arrow {
+  pointer-events: auto;
+}
+
 .vt-rail {
   display: flex;
   flex-direction: column;
