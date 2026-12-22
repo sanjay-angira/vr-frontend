@@ -167,11 +167,6 @@ export default async function HomePageContent() {
       <HeroBannerSection banners={banners} />
       <HomeCategorySection categories={categories} featuredProducts={catalogue} />
 
-      {/* <div className="vt-hero">
-        <div className="container">
-          <HomePromiseStrip />
-        </div>
-      </div> */}
       <HomeMarquee />
 
       {featuredTabs.length ? (
@@ -199,12 +194,15 @@ export default async function HomePageContent() {
         dealCount={bestDealsProductsData.count}
       />
 
+      <div className="vt-hero">
+        <div className="container">
+          <HomePromiseStrip />
+        </div>
+      </div>
       <HomeBestSellers products={bestSellerProducts} />
 
       <HomeStory />
-
       <HomeReviews reviews={reviews} />
-
       <HomeJournal posts={blogs} />
 
       <RecentlyViewedSection heading={RECENTLY_VIEWED_HEADING} />
