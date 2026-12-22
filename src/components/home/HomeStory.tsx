@@ -25,13 +25,12 @@ export function HomeStory() {
               Our story
             </p>
             <h2 id="vt-story-title" className="vt-title vt-title--on-dark vt-story__title">
-              Good food is the foundation of a <em>healthy, happy</em> life.
+              Good Food is the Foundation of a <em>Healthy, Happy</em> life.
             </h2>
           </div>
           <div className="vt-story__copy">
             <p className="vt-story__lede">
-              Our journey began with a simple vision: to bring authentic,
-              quality food products closer to every Indian household.
+              Bringing the Goodness of Nature and Tradition to Every Indian Home.
             </p>
             <p className="vt-story__body">
               From everyday kitchen essentials to traditional Indian
