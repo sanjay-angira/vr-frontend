@@ -194,12 +194,12 @@ export default async function HomePageContent() {
         dealCount={bestDealsProductsData.count}
       />
 
+      <HomeBestSellers products={bestSellerProducts} />
       <div className="vt-hero">
         <div className="container">
           <HomePromiseStrip />
         </div>
       </div>
-      <HomeBestSellers products={bestSellerProducts} />
 
       <HomeStory />
       <HomeReviews reviews={reviews} />
