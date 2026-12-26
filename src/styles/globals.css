@@ -1160,7 +1160,7 @@ body {
 
 .product-detail-price-stock.is-out {
   background: transparent;
-  color: #b91c1c;
+  color: #845c00;
 }
 
 .product-offers-section {
@@ -2080,7 +2080,7 @@ body {
   border-radius: 999px;
   background: rgba(220, 80, 70, 0.1);
   border: 1px solid rgba(220, 80, 70, 0.16);
-  color: #b42318;
+  color: #845c00;
   font-size: 0.72rem !important;
   font-weight: 700;
   line-height: 1.2;
@@ -3089,8 +3089,8 @@ body {
   left: 14px;
   z-index: 4;
   padding: 0.35rem 0.65rem;
-  background: #c62828;
-  color: #fff;
+  background: #ebbd3a;
+  color: #102c1b;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -4752,9 +4752,9 @@ body {
 }
 
 .contact-page-alert.error {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: #fdf6e3;
+  color: #845c00;
+  border: 1px solid #f7e2a1;
 }
 
 .contact-page-alert.info {
@@ -4834,7 +4834,7 @@ body {
 
 .contact-page-error {
   margin-top: 0.35rem;
-  color: #dc2626;
+  color: #845c00;
   font-size: 0.78rem;
 }
 

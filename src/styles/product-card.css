@@ -262,7 +262,7 @@
   font-size: 15px;
   color: #8a8077;
   text-decoration: line-through;
-  text-decoration-color: #dc2626;
+  text-decoration-color: #ebbd3a;
 }
 
 .product-card .stock-status {
@@ -276,7 +276,7 @@
 }
 
 .product-card .stock-status.out-of-stock {
-  color: #b91c1c;
+  color: #845c00;
 }
 
 @media (max-width: 768px) {

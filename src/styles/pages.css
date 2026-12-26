@@ -236,9 +236,9 @@
 
 .vt-shop .store-page__message--error {
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(179, 38, 30, 0.25);
+  border: 1px solid rgba(235, 189, 58, 0.25);
   border-radius: var(--vt-radius-sm);
-  background: rgba(179, 38, 30, 0.05);
+  background: rgba(235, 189, 58, 0.05);
   color: var(--vt-kumkum);
 }
 
@@ -632,8 +632,8 @@
 }
 
 .vt-pdp .product-detail-price-badge {
-  background: var(--vt-kumkum);
-  color: #fff;
+  background: var(--vt-gold);
+  color: var(--vt-ink);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -851,8 +851,8 @@
   margin: 0;
   padding: 0.18rem 0.45rem;
   border-radius: 6px;
-  background: #fdecea;
-  color: #b42318;
+  background: rgba(235, 189, 58, 0.18);
+  color: var(--vt-gold-ink);
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -914,8 +914,8 @@
 }
 
 .vt-pdp .product-variant-group__stock {
-  background: rgba(180, 35, 24, 0.06);
-  color: #b42318;
+  background: rgba(235, 189, 58, 0.16);
+  color: var(--vt-gold-ink);
 }
 
 @media (max-width: 767px) {
@@ -2383,7 +2383,7 @@
 }
 
 .vt-blogs .blogs-page__message--error {
-  border-color: rgba(179, 38, 30, 0.25);
+  border-color: rgba(235, 189, 58, 0.25);
   color: var(--vt-kumkum);
 }
 
@@ -4074,8 +4074,8 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 10px;
-  background: #fdecea;
-  color: #b42318;
+  background: rgba(235, 189, 58, 0.18);
+  color: var(--vt-gold-ink);
   place-items: center;
 }
 
@@ -4085,8 +4085,8 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
   bottom: -0.3rem;
   padding: 0.05rem 0.3rem;
   border-radius: 5px;
-  background: #b42318;
-  color: #fff;
+  background: #ebbd3a;
+  color: var(--vt-ink);
   font-size: 0.52rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -4371,7 +4371,7 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
 
 .vt-pdp .vt-deliver__message.is-error {
   background: #fdf0ee;
-  color: #a1281c;
+  color: var(--vt-gold-ink);
 }
 
 .vt-pdp .vt-deliver__message svg {
@@ -4408,8 +4408,8 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
 }
 
 .vt-pdp .vt-deliver__result.is-no {
-  border-color: rgba(161, 40, 28, 0.22);
-  background: #fffaf9;
+  border-color: rgba(235, 189, 58, 0.45);
+  background: #fffbef;
 }
 
 .vt-pdp .vt-deliver__verdict {
@@ -4426,7 +4426,7 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
 }
 
 .vt-pdp .vt-deliver__result.is-no .vt-deliver__verdict {
-  color: #a1281c;
+  color: var(--vt-gold-ink);
 }
 
 .vt-pdp .vt-deliver__facts {
