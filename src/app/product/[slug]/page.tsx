@@ -72,14 +72,6 @@ export async function generateMetadata({
     });
   }
 
-  const plainDescription = (
-    product.shortDescription ||
-    product.description ||
-    ""
-  )
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
   const image =
     normalizeVariants(
       product.variants as Parameters<typeof normalizeVariants>[0],
@@ -87,7 +79,6 @@ export async function generateMetadata({
 
   return getProductPageMetadata(product.productName, {
     slug: product.productSlug || slug,
-    description: plainDescription || undefined,
     image,
   });
 }
@@ -317,6 +308,7 @@ export default async function ProductDetailPage({
   return (
     <div className="vt-pdp vt-cards">
       <JsonLd data={schemas} />
+      <meta property="og:type" content="product" />
       <div className="container product-page-shell">
         <ScrollToTopOnMount />
 

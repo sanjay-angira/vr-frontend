@@ -1,15 +1,15 @@
 
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.vrindavanrasa.com";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.vrindavantattva.com";
   const normalized = raw.replace(/\/+$/, "");
   try {
     const url = new URL(normalized);
     if (url.protocol !== "http:" && url.protocol !== "https:") {
-      return "https://www.vrindavanrasa.com";
+      return "https://www.vrindavantattva.com";
     }
     return `${url.protocol}//${url.host}`;
   } catch {
-    return "https://www.vrindavanrasa.com";
+    return "https://www.vrindavantattva.com";
   }
 }
 

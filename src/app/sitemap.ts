@@ -7,7 +7,6 @@ export const revalidate = 3600;
 
 const FETCH_TIMEOUT_MS = 25_000;
 const DEFAULT_PAGE_SIZE = 48;
-const DEFAULT_MAX_PAGES = 50;
 
 type PaginatedRows = {
   success?: boolean;
@@ -158,15 +157,14 @@ async function collectPaginatedSlugs(options: {
   slugKeys: string[];
   dateKeys?: string[];
   pageSize?: number;
-  maxPages?: number;
 }): Promise<SlugEntry[]> {
   const pageSize = options.pageSize ?? DEFAULT_PAGE_SIZE;
-  const maxPages = options.maxPages ?? DEFAULT_MAX_PAGES;
   const dateKeys = options.dateKeys ?? ["updatedAt", "createdAt"];
   const seen = new Set<string>();
   const out: SlugEntry[] = [];
+  let previousPageSignature: string | null = null;
 
-  for (let page = 1; page <= maxPages; page += 1) {
+  for (let page = 1; ; page += 1) {
     const query = new URLSearchParams({
       pageNumber: String(page),
       pageSize: String(pageSize),
@@ -184,6 +182,21 @@ async function collectPaginatedSlugs(options: {
 
     const rows = Array.isArray(payload.data?.rows) ? payload.data.rows : [];
     if (rows.length === 0) break;
+
+    const pageSignature = rows
+      .map((row) =>
+        options.slugKeys
+          .map((key) => normalizeSlug(row[key]))
+          .find(Boolean) || "",
+      )
+      .join("\u001f");
+    if (pageSignature && pageSignature === previousPageSignature) {
+      console.error(
+        `[sitemap] Pagination stopped for ${options.endpoint}: page ${page} repeated.`,
+      );
+      break;
+    }
+    previousPageSignature = pageSignature;
 
     for (const row of rows) {
       let slug: string | null = null;
@@ -204,9 +217,14 @@ async function collectPaginatedSlugs(options: {
     }
 
     const count = Number(payload.data?.count ?? 0);
+    const reportedPageSize = Number(payload.data?.pageSize);
+    const effectivePageSize =
+      Number.isFinite(reportedPageSize) && reportedPageSize > 0
+        ? reportedPageSize
+        : pageSize;
     if (
-      (Number.isFinite(count) && count > 0 && page * pageSize >= count) ||
-      rows.length < pageSize
+      (Number.isFinite(count) && count > 0 && page * effectivePageSize >= count) ||
+      rows.length < effectivePageSize
     ) {
       break;
     }

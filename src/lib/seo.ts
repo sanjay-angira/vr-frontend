@@ -139,14 +139,14 @@ function absoluteUrl(path: string): string {
   return new URL(path.startsWith("/") ? path : `/${path}`, `${site}/`).toString();
 }
 
-function cleanMetaDescription(value: string): string {
+function cleanMetaDescription(value: string, maxLength = 160): string {
   return value
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 160);
+    .slice(0, maxLength);
 }
 
 export function getCanonicalUrl(
@@ -201,7 +201,7 @@ type BuildMetadataOptions = {
   keywords?: string;
   image?: string | null;
   robots?: Metadata["robots"];
-  type?: "website" | "article";
+  type?: "website" | "article" | "product";
   canonicalUrl?: string | null;
   openGraphTitle?: string;
   openGraphDescription?: string;
@@ -230,7 +230,7 @@ export function buildPageMetadata({
     alternates: { canonical },
     robots,
     openGraph: {
-      type,
+      ...(type === "product" ? {} : { type }),
       siteName: SITE_NAME,
       locale: "en_IN",
       title: openGraphTitle || title,
@@ -285,21 +285,26 @@ export function getCmsPageMetadata(
 }
 
 export function getProductPageMetadata(productName: string, options?: {
-  description?: string;
   slug?: string;
   image?: string | null;
 }): Metadata {
   const name = productName.trim() || "Product";
-  const title = `${name} | ${SITE_NAME}`;
-  const description =
-    options?.description?.trim() ||
-    `Shop ${name} online at ${SITE_NAME}. Find quality products, secure checkout, and delivery across India.`;
+  const title = `Buy ${name} Online | ${SITE_NAME}`;
+  const description = cleanMetaDescription(
+    `Explore ${name} from ${SITE_NAME}. View product details, available pack sizes and pricing, and order online with convenient delivery across India.`,
+    320,
+  );
 
   return buildPageMetadata({
     title,
-    description: cleanMetaDescription(description),
+    description,
     path: options?.slug ? `/product/${options.slug}` : "/products",
+    keywords: name.toLowerCase(),
     image: options?.image,
+    robots: { index: true, follow: true },
+    type: "product",
+    openGraphTitle: title,
+    openGraphDescription: description,
   });
 }
 
