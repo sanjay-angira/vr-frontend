@@ -103,7 +103,7 @@ export function NewsletterSignupForm() {
           required
           disabled={isSubmitting}
         />
-        <span>I agree to receive Vrindavan Rasa news and offers by email.</span>
+        <span>I agree to receive Vrindavan Tattva news and offers by email.</span>
       </label>
       {status ? (
         <p

@@ -61,16 +61,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     title: home.title,
-    description:
-      "Shop premium groceries, spices, dry fruits, puja items, sweets, and daily essentials with fast delivery across India.",
+    description: home.description,
     url: siteUrl,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: home.title,
-    description:
-      "Premium groceries, puja items, spices, dry fruits, sweets, and daily essentials delivered across India.",
+    description: home.description,
     images: [ogImage.url],
   },
   alternates: {
@@ -95,6 +93,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
         />
         <Script
+          id="organization-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationLd),

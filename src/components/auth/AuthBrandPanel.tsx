@@ -114,8 +114,8 @@ export default function AuthBrandPanel() {
       <div className="auth-brand-content">
         <div className="auth-brand-logo">
           <Image
-            src="/logo/logo.svg"
-            alt="Vrindavan Rasa"
+            src="/logo/site-full-logo.svg"
+            alt="Vrindavan Tattva"
             width={280}
             height={80}
             className="auth-brand-logo-img"

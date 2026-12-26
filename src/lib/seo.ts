@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteName, getSiteUrl } from "@/lib/site";
 
-const SITE_NAME = "Vrindavan Rasa";
+const SITE_NAME = getSiteName();
 /**
- * Public 1200×630 PNG. WhatsApp shows the full-width card only for an image
- * at least 300px wide and under 600KB. A new filename avoids a cached thumbnail.
+ * Public 1200×630 JPEG kept small for reliable social-card previews.
  */
-const DEFAULT_OG_IMAGE = "/images/og-image.png";
+const DEFAULT_OG_IMAGE = "/images/og-image.jpg";
 const DEFAULT_OG_IMAGE_WIDTH = 1200;
 const DEFAULT_OG_IMAGE_HEIGHT = 630;
-const DEFAULT_OG_IMAGE_TYPE = "image/png";
-const DEFAULT_OG_IMAGE_ALT = "Vrindavan Rasa | Premium Grocery, Puja Items & Daily Essentials";
+const DEFAULT_OG_IMAGE_TYPE = "image/jpeg";
+const DEFAULT_OG_IMAGE_ALT = "Vrindavan Tattva | Premium Groceries, Puja Items & Daily Essentials";
 
 export type SeoPageKey =
   | "home"
@@ -36,27 +35,27 @@ type SeoEntry = {
 /** Static page SEO metadata, keyed by route. */
 export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
   home: {
-    title: "Vrindavan Rasa | Premium Grocery, Puja Items & Daily Essentials",
+    title: "Vrindavan Tattva | Premium Groceries, Puja & Daily Essentials",
     description:
-      "Shop premium groceries, spices, dry fruits, puja items, sweets, and daily essentials at Vrindavan Rasa. Fresh quality, secure payments, and fast delivery across India.",
+      "Shop quality groceries, spices, dry fruits, puja essentials, sweets, and daily needs at Vrindavan Tattva, with secure checkout and delivery across India.",
     keywords:
-      "Vrindavan Rasa, online grocery, grocery shopping India, puja items, spices, dry fruits, sweets, daily essentials, pooja products, premium grocery",
+      "Vrindavan Tattva, online grocery, grocery shopping India, puja items, spices, dry fruits, sweets, daily essentials, pooja products, Indian food brand",
     path: "/",
   },
   shop: {
-    title: "Shop Premium Groceries & Daily Essentials | Vrindavan Rasa",
+    title: "Shop Groceries, Spices & Daily Essentials | Vrindavan Tattva",
     description:
-      "Browse premium groceries, spices, dry fruits, sweets, pooja essentials, personal care, and everyday products at the best prices.",
+      "Browse groceries, spices, dry fruits, sweets, puja essentials, personal care, and everyday products at Vrindavan Tattva.",
     path: "/products",
   },
   categories: {
-    title: "Shop by Categories | Grocery, Puja Items & Daily Essentials",
+    title: "Grocery & Puja Categories | Vrindavan Tattva",
     description:
-      "Explore groceries, spices, dry fruits, pooja products, sweets, health foods, kitchen essentials, and more.",
+      "Explore grocery, spice, dry fruit, puja, sweets, health food, and kitchen essential categories at Vrindavan Tattva.",
     path: "/categories",
   },
   about: {
-    title: "About Us – Vrindavan Tattva | Quality Indian Food",
+    title: "About Vrindavan Tattva | Quality Indian Food",
     description:
       "Discover Vrindavan Tattva, an Indian food brand offering carefully selected spices, grains, pulses, dry fruits, ghee, oils and traditional food essentials.",
     keywords:
@@ -64,51 +63,51 @@ export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
     path: "/about-us",
   },
   contact: {
-    title: "Contact Vrindavan Rasa | Customer Support & Assistance",
+    title: "Contact Vrindavan Tattva | Customer Support",
     description:
-      "Need help? Contact Vrindavan Rasa for product inquiries, order support, shipping information, and customer assistance.",
+      "Contact Vrindavan Tattva for product questions, order support, delivery information, and customer assistance.",
     path: "/contact-us",
   },
   blog: {
-    title: "Healthy Living, Grocery Tips & Recipes | Vrindavan Rasa Blog",
+    title: "Recipes, Grocery Tips & Healthy Living | Vrindavan Tattva",
     description:
-      "Read expert tips on healthy living, recipes, spices, nutrition, pooja traditions, grocery shopping, and wellness.",
+      "Explore recipes, healthy living advice, ingredient guides, and practical tips for everyday food and wellness.",
     path: "/blogs",
   },
   faq: {
-    title: "Frequently Asked Questions | Vrindavan Rasa",
+    title: "Frequently Asked Questions | Vrindavan Tattva",
     description:
       "Find answers about orders, shipping, payments, returns, products, and customer support.",
     path: "/faq",
   },
   privacy: {
-    title: "Privacy Policy | Vrindavan Rasa",
+    title: "Privacy Policy | Vrindavan Tattva",
     description:
-      "Read the Privacy Policy of Vrindavan Rasa to understand how we collect, use, and protect your personal information.",
+      "Learn how Vrindavan Tattva collects, uses, and protects your personal information.",
     path: "/privacy-policy",
   },
   terms: {
-    title: "Terms & Conditions | Vrindavan Rasa",
+    title: "Terms & Conditions | Vrindavan Tattva",
     description:
-      "Review the Terms & Conditions governing the use of Vrindavan Rasa and our products and services.",
+      "Review the terms governing your use of Vrindavan Tattva and its products and services.",
     path: "/terms-and-conditions",
   },
   shipping: {
-    title: "Shipping Policy | Vrindavan Rasa",
+    title: "Shipping Policy | Vrindavan Tattva",
     description:
-      "Learn about shipping methods, delivery timelines, and order processing at Vrindavan Rasa.",
+      "Review delivery areas, shipping methods, order processing, and delivery timelines at Vrindavan Tattva.",
     path: "/shipping-policy",
   },
   returnRefund: {
-    title: "Return & Refund Policy | Vrindavan Rasa",
+    title: "Return & Refund Policy | Vrindavan Tattva",
     description:
-      "Understand our return, replacement, and refund policy for orders placed at Vrindavan Rasa.",
+      "Check return eligibility, replacement options, and refund timelines for Vrindavan Tattva orders.",
     path: "/return-refund-policy",
   },
   cancellation: {
-    title: "Cancellation Policy | Vrindavan Rasa",
+    title: "Cancellation Policy | Vrindavan Tattva",
     description:
-      "Read the cancellation policy for orders placed on Vrindavan Rasa.",
+      "Learn when and how you can cancel an order placed with Vrindavan Tattva.",
     path: "/cancellation-policy",
   },
 };
@@ -137,7 +136,35 @@ const CMS_SLUG_SEO: Record<string, SeoPageKey> = {
 function absoluteUrl(path: string): string {
   const site = getSiteUrl();
   if (!path || path === "/") return site;
-  return `${site}${path.startsWith("/") ? path : `/${path}`}`;
+  return new URL(path.startsWith("/") ? path : `/${path}`, `${site}/`).toString();
+}
+
+function cleanMetaDescription(value: string): string {
+  return value
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+}
+
+export function getCanonicalUrl(
+  path: string,
+  requestedCanonicalUrl?: string,
+): string {
+  const fallback = absoluteUrl(path);
+  if (!requestedCanonicalUrl?.trim()) return fallback;
+
+  try {
+    const url = new URL(requestedCanonicalUrl.trim(), getSiteUrl());
+    if (url.protocol !== "http:" && url.protocol !== "https:") return fallback;
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return fallback;
+  }
 }
 
 function ogImageUrl(image?: string | null): string {
@@ -149,7 +176,7 @@ function ogImageUrl(image?: string | null): string {
 }
 
 function isDefaultOgImage(url: string): boolean {
-  return (url.includes("/images/og-image.png"));
+  return url.includes("/images/og-image.jpg");
 }
 
 /** Open Graph / Twitter image object WhatsApp and Facebook can scrape. */
@@ -175,6 +202,9 @@ type BuildMetadataOptions = {
   image?: string | null;
   robots?: Metadata["robots"];
   type?: "website" | "article";
+  canonicalUrl?: string | null;
+  openGraphTitle?: string;
+  openGraphDescription?: string;
 };
 
 /** Build Next.js Metadata with canonical, Open Graph, and Twitter cards. */
@@ -186,29 +216,32 @@ export function buildPageMetadata({
   image,
   robots,
   type = "website",
+  canonicalUrl: requestedCanonicalUrl,
+  openGraphTitle,
+  openGraphDescription,
 }: BuildMetadataOptions): Metadata {
-  const url = absoluteUrl(path);
+  const canonical = getCanonicalUrl(path, requestedCanonicalUrl || undefined);
   const ogImage = getOgImage(image);
 
   return {
     title,
     description,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url },
+    alternates: { canonical },
     robots,
     openGraph: {
       type,
       siteName: SITE_NAME,
       locale: "en_IN",
-      title,
-      description,
-      url,
+      title: openGraphTitle || title,
+      description: openGraphDescription || description,
+      url: canonical,
       images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: openGraphTitle || title,
+      description: openGraphDescription || description,
       images: [ogImage.url],
     },
   };
@@ -226,7 +259,8 @@ export function getStaticPageMetadata(key: SeoPageKey): Metadata {
 
 export function getCmsPageMetadata(
   slug: string,
-  fallbackTitle?: string
+  fallbackTitle?: string,
+  fallbackDescription?: string,
 ): Metadata | null {
   const key = CMS_SLUG_SEO[slug.trim().toLowerCase()];
   if (key) {
@@ -234,7 +268,7 @@ export function getCmsPageMetadata(
     return buildPageMetadata({
       title: page.title,
       description: page.description,
-      path: `/${slug.trim().toLowerCase()}`,
+      path: page.path,
       keywords: page.keywords,
     });
   }
@@ -243,7 +277,9 @@ export function getCmsPageMetadata(
 
   return buildPageMetadata({
     title: `${fallbackTitle} | ${SITE_NAME}`,
-    description: `${fallbackTitle} — ${SITE_NAME}.`,
+    description:
+      cleanMetaDescription(fallbackDescription || "") ||
+      `${fallbackTitle} — ${SITE_NAME}.`,
     path: `/${slug}`,
   });
 }
@@ -254,14 +290,14 @@ export function getProductPageMetadata(productName: string, options?: {
   image?: string | null;
 }): Metadata {
   const name = productName.trim() || "Product";
-  const title = `${name} | Buy Online at Best Price | ${SITE_NAME}`;
+  const title = `${name} | ${SITE_NAME}`;
   const description =
     options?.description?.trim() ||
-    `Buy ${name} online from Vrindavan Rasa. Premium quality, affordable prices, secure payments, and fast delivery across India.`;
+    `Shop ${name} online at ${SITE_NAME}. Find quality products, secure checkout, and delivery across India.`;
 
   return buildPageMetadata({
     title,
-    description: description.slice(0, 320),
+    description: cleanMetaDescription(description),
     path: options?.slug ? `/product/${options.slug}` : "/products",
     image: options?.image,
   });
@@ -273,14 +309,14 @@ export function getCategoryPageMetadata(categoryName: string, options?: {
   image?: string | null;
 }): Metadata {
   const name = categoryName.trim() || "Category";
-  const title = `${name} | Buy Premium ${name} Online | ${SITE_NAME}`;
+  const title = `${name} | Shop Online | ${SITE_NAME}`;
   const description =
     options?.description?.trim() ||
-    `Shop premium ${name} online at Vrindavan Rasa. Fresh quality, competitive prices, secure payments, and fast delivery across India.`;
+    `Shop ${name} online at ${SITE_NAME}. Browse quality products with secure checkout and delivery across India.`;
 
   return buildPageMetadata({
     title,
-    description: description.slice(0, 320),
+    description: cleanMetaDescription(description),
     path: options?.slug ? `/category/${options.slug}` : "/categories",
     image: options?.image,
   });
@@ -313,7 +349,7 @@ export function getOrganizationJsonLd(): Record<string, unknown> {
     "@type": "Organization",
     name: SITE_NAME,
     url: site,
-    logo: absoluteUrl("/logo/logo.svg"),
+    logo: absoluteUrl("/logo/site-vertical-logo.svg"),
     description: SEO_PAGES.home.description,
   };
 }

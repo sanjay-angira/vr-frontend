@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getData } from "@/services/api/apiService";
 
@@ -132,7 +133,9 @@ export async function fetchBlogs(params: {
   };
 }
 
-export async function fetchBlogBySlug(slug: string): Promise<BlogDetail | null> {
+export const fetchBlogBySlug = cache(async function fetchBlogBySlug(
+  slug: string,
+): Promise<BlogDetail | null> {
   try {
     const response = (await getData(
       API_ENDPOINTS.CUSTOMER.BLOG_DETAILS(slug),
@@ -185,4 +188,4 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogDetail | null> 
   } catch {
     return null;
   }
-}
+});

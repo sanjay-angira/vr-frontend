@@ -3,8 +3,8 @@ import { RecentlyViewedPageContent } from "@/components/sections/RecentlyViewedP
 import { NOINDEX_ROBOTS, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Recently Viewed | Vrindavan Rasa",
-  description: "Products you recently viewed on Vrindavan Rasa.",
+  title: "Recently Viewed | Vrindavan Tattva",
+  description: "Products you recently viewed on Vrindavan Tattva.",
   path: "/recently-viewed-products",
   robots: NOINDEX_ROBOTS,
 });

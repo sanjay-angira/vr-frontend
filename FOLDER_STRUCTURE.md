@@ -1,6 +1,6 @@
 # Vr-Frontend Folder Structure
 
-This project is the customer-facing Vrindavan Rasa storefront. The administration panel is maintained separately in `vr-admin`.
+This project is the customer-facing Vrindavan Tattva storefront. The administration panel is maintained separately in `vr-admin`.
 
 ## Root structure
 

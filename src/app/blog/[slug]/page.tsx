@@ -8,7 +8,11 @@ import {
   getBreadcrumbSchema,
   getFaqPageSchema,
 } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  NOINDEX_ROBOTS,
+  SITE_NAME,
+} from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -20,20 +24,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const blog = await fetchBlogBySlug(slug);
   if (!blog) {
-    return { title: "Blog | Vrindavan Rasa" };
+    return buildPageMetadata({
+      title: `Blog not found | ${SITE_NAME}`,
+      description: "The article you are looking for is unavailable.",
+      path: `/blog/${encodeURIComponent(slug)}`,
+      robots: NOINDEX_ROBOTS,
+    });
   }
 
-  const title = blog.seo?.metaTitle || `${blog.title} | Vrindavan Rasa`;
+  const title = blog.seo?.metaTitle || `${blog.title} | ${SITE_NAME}`;
   const description =
     blog.seo?.metaDescription ||
     blog.excerpt ||
-    "Read this article on Vrindavan Rasa.";
+    `Read this article on ${SITE_NAME}.`;
 
   return buildPageMetadata({
     title,
     description,
-    path: `/blog/${slug}`,
+    path: `/blog/${blog.slug || slug}`,
+    canonicalUrl: blog.seo?.canonicalUrl,
     image: blog.seo?.ogImage || blog.image,
+    openGraphTitle: blog.seo?.ogTitle || undefined,
+    openGraphDescription: blog.seo?.ogDescription || undefined,
     type: "article",
   });
 }
@@ -47,13 +59,18 @@ export default async function BlogDetailPage({ params }: PageProps) {
   }
 
   const path = `/blog/${blog.slug || slug}`;
+  const publishedAt = blog.date ? new Date(blog.date) : null;
   const schemas: Array<Record<string, unknown>> = [
     getBlogPostingSchema({
       title: blog.title,
       description: blog.seo?.metaDescription || blog.excerpt || undefined,
       image: blog.seo?.ogImage || blog.image,
       path,
-      datePublished: blog.date || undefined,
+      canonicalUrl: blog.seo?.canonicalUrl,
+      datePublished:
+        publishedAt && !Number.isNaN(publishedAt.getTime())
+          ? publishedAt.toISOString()
+          : undefined,
     }),
     getBreadcrumbSchema([
       { name: "Home", path: "/" },

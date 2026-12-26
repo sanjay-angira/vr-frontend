@@ -95,7 +95,7 @@ export async function openRazorpayCheckout(
       key: payload.keyId,
       amount: payload.amount,
       currency: payload.currency || "INR",
-      name: payload.name || "Vrindavan Rasa",
+      name: payload.name || "Vrindavan Tattva",
       description: payload.description,
       order_id: payload.orderId,
       prefill: payload.prefill,

@@ -1,4 +1,9 @@
-import { SEO_PAGES, SITE_NAME, absoluteSeoUrl } from "@/lib/seo";
+import {
+  SEO_PAGES,
+  SITE_NAME,
+  absoluteSeoUrl,
+  getCanonicalUrl,
+} from "@/lib/seo";
 import { getSiteUrl , getSiteName } from "@/lib/site";
 
 export type BreadcrumbItem = {
@@ -24,8 +29,8 @@ export function getOrganizationSchema(): JsonLdObject {
     "@type": "Organization",
     name: getSiteName(),
     url: getSiteUrl(),
-    logo: abs("/logo/logo.svg"),
-    image: abs("/images/og-image.png"),
+    logo: abs("/logo/site-vertical-logo.svg"),
+    image: abs("/images/og-image.jpg"),
     description: SEO_PAGES.home.description,
   };
 }
@@ -144,9 +149,13 @@ export function getProductSchema(options: {
       "@type": "Offer",
       price,
       priceCurrency: options.currency || "INR",
-      availability: options.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+      ...(options.inStock != null
+        ? {
+            availability: options.inStock
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+          }
+        : {}),
       url: abs(options.path),
     };
   }
@@ -172,6 +181,7 @@ export function getBlogPostingSchema(options: {
   description?: string;
   image?: string | null;
   path: string;
+  canonicalUrl?: string | null;
   datePublished?: string;
   authorName?: string;
 }): JsonLdObject {
@@ -184,10 +194,13 @@ export function getBlogPostingSchema(options: {
     ...(image
       ? { image: [/^https?:\/\//i.test(image) ? image : abs(image)] }
       : {}),
-    mainEntityOfPage: abs(options.path),
+    mainEntityOfPage: getCanonicalUrl(
+      options.path,
+      options.canonicalUrl || undefined,
+    ),
     ...(options.datePublished ? { datePublished: options.datePublished } : {}),
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: options.authorName || SITE_NAME,
     },
     publisher: {
@@ -195,7 +208,7 @@ export function getBlogPostingSchema(options: {
       name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
-        url: abs("/logo/logo.svg"),
+        url: abs("/logo/site-vertical-logo.svg"),
       },
     },
   };
@@ -224,29 +237,6 @@ export function getFaqPageSchema(faqs: FaqItem[]): JsonLdObject | null {
     })),
   };
 }
-
-/** Default FAQs for the FAQ CMS page when no structured CMS FAQs exist. */
-export const DEFAULT_SITE_FAQS: FaqItem[] = [
-  {
-    question: "Do you deliver across India?",
-    answer: "Yes, we deliver across India.",
-  },
-  {
-    question: "What payment methods do you accept?",
-    answer:
-      "We accept secure online payments including UPI, cards, and other supported payment options at checkout.",
-  },
-  {
-    question: "How can I track my order?",
-    answer:
-      "After placing an order, you can track it from your account orders page or using the order confirmation details shared with you.",
-  },
-  {
-    question: "What is your return and refund policy?",
-    answer:
-      "Please review our Return & Refund Policy page for eligibility, timelines, and the process to request a return or refund.",
-  },
-];
 
 export function getBlogListingSchema(): JsonLdObject {
   return getCollectionPageSchema({

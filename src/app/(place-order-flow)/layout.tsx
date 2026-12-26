@@ -4,8 +4,8 @@ import PlaceOrderFlowWrapper from "@/components/cart/PlaceOrderFlowWrapper";
 import { NOINDEX_ROBOTS, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Cart & Checkout | Vrindavan Rasa",
-  description: "Review your cart and complete checkout at Vrindavan Rasa.",
+  title: "Cart & Checkout | Vrindavan Tattva",
+  description: "Review your cart and complete checkout at Vrindavan Tattva.",
   path: "/cart",
   robots: NOINDEX_ROBOTS,
 });

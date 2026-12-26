@@ -75,10 +75,12 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      // Browsers often request /favicon.ico by default
-      { source: "/favicon.ico", destination: "/logo/logo.svg" },
-      // Old OG path 404'd on production and broke WhatsApp/Facebook previews
-      { source: "/og-image.png", destination: "/logo/logo.svg" },
+      // Preserve previous share-image URLs while serving the optimized asset.
+      { source: "/og-image.png", destination: "/images/og-image.jpg" },
+      {
+        source: "/vrindavan-rasa-share.png",
+        destination: "/images/og-image.jpg",
+      },
     ];
   },
 };

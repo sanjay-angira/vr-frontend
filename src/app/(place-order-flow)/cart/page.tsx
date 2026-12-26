@@ -3,8 +3,8 @@ import { CartPageContent } from "@/components/cart/CartPageContent";
 import { NOINDEX_ROBOTS, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Cart | Vrindavan Rasa",
-  description: "Review items in your Vrindavan Rasa shopping cart.",
+  title: "Cart | Vrindavan Tattva",
+  description: "Review items in your Vrindavan Tattva shopping cart.",
   path: "/cart",
   robots: NOINDEX_ROBOTS,
 });

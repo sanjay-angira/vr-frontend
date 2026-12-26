@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SEO_PAGES } from "@/lib/seo";
 import { getApiBaseUrl, getSiteUrl } from "@/lib/site";
 
 /** Refresh sitemap about hourly so new products/blogs appear for crawlers. */
@@ -34,38 +35,42 @@ type SitemapApiPayload = {
 
 type SlugEntry = { slug: string; lastModified?: Date };
 
-function buildStaticRoutes(site: string, now: Date): MetadataRoute.Sitemap {
+function buildStaticRoutes(site: string): MetadataRoute.Sitemap {
+  const corePaths = new Set(["/", "/products", "/categories", "/blogs", "/contact-us"]);
+
   return [
     {
       url: site,
-      lastModified: now,
       changeFrequency: "daily",
       priority: 1,
     },
     {
       url: `${site}/products`,
-      lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${site}/categories`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${site}/blogs`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${site}/contact-us`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    ...Object.values(SEO_PAGES)
+      .filter((page) => !corePaths.has(page.path))
+      .map((page) => ({
+        url: new URL(page.path, `${site}/`).toString(),
+        changeFrequency: "monthly" as const,
+        priority: 0.4,
+      })),
   ];
 }
 
@@ -222,13 +227,12 @@ function toSitemapRoutes(
   site: string,
   path: string,
   items: SlugEntry[],
-  now: Date,
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
   priority: number,
 ): MetadataRoute.Sitemap {
   return items.map((item) => ({
     url: toAbsolutePath(site, path, item.slug),
-    lastModified: item.lastModified ?? now,
+    ...(item.lastModified ? { lastModified: item.lastModified } : {}),
     changeFrequency,
     priority,
   }));
@@ -292,8 +296,7 @@ async function loadFromLegacyEndpoints(): Promise<{
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
-  const now = new Date();
-  const staticRoutes = buildStaticRoutes(site, now);
+  const staticRoutes = buildStaticRoutes(site);
 
   try {
     const fromApi = await loadFromSitemapApi();
@@ -318,16 +321,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
       ...staticRoutes,
-      ...toSitemapRoutes(site, "/product", sources.products, now, "weekly", 0.8),
+      ...toSitemapRoutes(site, "/product", sources.products, "weekly", 0.8),
       ...toSitemapRoutes(
         site,
         "/category",
         sources.categories,
-        now,
         "weekly",
         0.75,
       ),
-      ...toSitemapRoutes(site, "/blog", sources.blogs, now, "weekly", 0.6),
+      ...toSitemapRoutes(site, "/blog", sources.blogs, "weekly", 0.6),
     ];
   } catch (error) {
     console.error(

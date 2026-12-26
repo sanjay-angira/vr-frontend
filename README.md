@@ -1,6 +1,6 @@
-# Vrindavan Rasa Storefront
+# Vrindavan Tattva Storefront
 
-The customer-facing Vrindavan Rasa storefront is built with Next.js 16 and React 19. The administration panel is maintained separately in `vr-admin`.
+The customer-facing Vrindavan Tattva storefront is built with Next.js 16 and React 19. The administration panel is maintained separately in `vr-admin`.
 
 ## Development
 

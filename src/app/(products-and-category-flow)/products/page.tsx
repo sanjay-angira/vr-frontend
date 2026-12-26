@@ -11,6 +11,7 @@ import {
 import {
   NOINDEX_FOLLOW_ROBOTS,
   SEO_PAGES,
+  SITE_NAME,
   buildPageMetadata,
   getStaticPageMetadata,
 } from "@/lib/seo";
@@ -33,9 +34,9 @@ export async function generateMetadata({
   if (searchValue?.trim()) {
     const term = searchValue.trim();
     return buildPageMetadata({
-      title: `Search: ${term} | Vrindavan Rasa`,
-      description: `Search results for “${term}” at Vrindavan Rasa.`,
-      path: `/products?search=${encodeURIComponent(term)}`,
+      title: `Search: ${term} | ${SITE_NAME}`,
+      description: `Search results for “${term}” at ${SITE_NAME}.`,
+      path: "/products",
       robots: NOINDEX_FOLLOW_ROBOTS,
     });
   }
@@ -53,7 +54,7 @@ export default async function ShopPage() {
       <JsonLd
         data={[
           getCollectionPageSchema({
-            name: shop.title.replace(/\s*\|\s*Vrindavan Rasa\s*$/i, "").trim() || "Shop",
+            name: "Shop",
             path: "/products",
             description: shop.description,
           }),

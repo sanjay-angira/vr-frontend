@@ -27,9 +27,7 @@ export default async function CategoriesPage() {
       <JsonLd
         data={[
           getCollectionPageSchema({
-            name:
-              page.title.replace(/\s*\|\s*Vrindavan Rasa\s*$/i, "").trim() ||
-              "Categories",
+            name: "Categories",
             path: "/categories",
             description: page.description,
           }),

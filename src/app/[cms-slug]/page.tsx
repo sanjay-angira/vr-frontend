@@ -6,13 +6,13 @@ import { FeatherEye } from "@/components/home/HomeSectionHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { fetchCmsPageBySlug } from "@/services/cmsPageService";
 import {
-  DEFAULT_SITE_FAQS,
   getBreadcrumbSchema,
-  getFaqPageSchema,
   getWebPageSchema,
 } from "@/lib/schema";
 import {
+  NOINDEX_ROBOTS,
   SEO_PAGES,
+  SITE_NAME,
   getCmsPageMetadata,
   getCmsSeoKey,
 } from "@/lib/seo";
@@ -30,12 +30,15 @@ export async function generateMetadata({
 
   const page = await fetchCmsPageBySlug(slug);
   if (!page) {
-    return { title: "Page not found | Vrindavan Rasa" };
+    return {
+      title: `Page not found | ${SITE_NAME}`,
+      robots: NOINDEX_ROBOTS,
+    };
   }
 
   return (
-    getCmsPageMetadata(slug, page.title) || {
-      title: `${page.title} | Vrindavan Rasa`,
+    getCmsPageMetadata(slug, page.title, page.content) || {
+      title: `${page.title} | ${SITE_NAME}`,
     }
   );
 }
@@ -49,10 +52,10 @@ export default async function CmsPageRoute({ params }: PageProps) {
   }
 
   const normalizedSlug = slug.trim().toLowerCase();
-  const path = `/${normalizedSlug}`;
   const seoKey = getCmsSeoKey(normalizedSlug);
   const seoEntry = seoKey ? SEO_PAGES[seoKey] : null;
-  const pageName = seoEntry?.title.replace(/\s*\|\s*Vrindavan Rasa\s*$/i, "").trim() || page.title;
+  const path = seoEntry?.path || `/${normalizedSlug}`;
+  const pageName = seoEntry?.title.split("|")[0].trim() || page.title;
   const description = seoEntry?.description;
 
   const schemas: Array<Record<string, unknown>> = [
@@ -62,18 +65,13 @@ export default async function CmsPageRoute({ params }: PageProps) {
     ]),
   ];
 
-  if (seoKey === "faq") {
-    const faqSchema = getFaqPageSchema(DEFAULT_SITE_FAQS);
-    if (faqSchema) schemas.unshift(faqSchema);
-  } else {
-    schemas.unshift(
-      getWebPageSchema({
-        name: pageName,
-        path,
-        description,
-      })
-    );
-  }
+  schemas.unshift(
+    getWebPageSchema({
+      name: pageName,
+      path,
+      description,
+    })
+  );
 
   return (
     <>
@@ -88,7 +86,7 @@ export default async function CmsPageRoute({ params }: PageProps) {
             </nav>
             <p className="vt-eyebrow">
               <FeatherEye className="vt-eyebrow__mark" />
-              Vrindavan Rasa
+              Vrindavan Tattva
             </p>
             <h1 className="vt-title cms-page-title">{page.title}</h1>
           </header>

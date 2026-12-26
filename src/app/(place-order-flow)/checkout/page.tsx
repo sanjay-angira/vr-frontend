@@ -3,8 +3,8 @@ import { CheckoutPageContent } from "@/components/cart/CheckoutPageContent";
 import { NOINDEX_ROBOTS, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Checkout | Vrindavan Rasa",
-  description: "Complete your order securely at Vrindavan Rasa.",
+  title: "Checkout | Vrindavan Tattva",
+  description: "Complete your order securely at Vrindavan Tattva.",
   path: "/checkout",
   robots: NOINDEX_ROBOTS,
 });

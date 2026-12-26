@@ -33,9 +33,13 @@ import {
   getFaqPageSchema,
   getProductSchema,
 } from "@/lib/schema";
-import { getProductPageMetadata } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  getProductPageMetadata,
+  NOINDEX_ROBOTS,
+  SITE_NAME,
+} from "@/lib/seo";
 import { buildProductVariantUrl } from "@/components/product/productVariantUtils";
-import { getProductWebpImageUrl } from "@/utils/optimizedImage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -53,45 +57,40 @@ function pickVariantParam(
   return null;
 }
 
-// export async function generateMetadata({
-//   params,
-// }: PageProps): Promise<Metadata> {
-//   const { slug } = await params;
-//   const product = await fetchProductBySlug(slug);
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await fetchProductBySlug(slug);
 
-//   if (!product) {
-//     return { title: "Product not found | Vrindavan Rasa" };
-//   }
+  if (!product) {
+    return buildPageMetadata({
+      title: `Product not found | ${SITE_NAME}`,
+      description: "The product you are looking for is unavailable.",
+      path: `/product/${encodeURIComponent(slug)}`,
+      robots: NOINDEX_ROBOTS,
+    });
+  }
 
-//   const name = product.productName?.trim() || "Product";
-//   const firstVariant = product.variants?.[0];
-//   const firstVariantImages = firstVariant?.images as
-//     | Array<Record<string, unknown>>
-//     | undefined;
-//   const firstVariantImage = firstVariantImages?.[0];
-//   const image = firstVariantImage
-//     ? getProductWebpImageUrl(
-//       {
-//         originalUrl: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
-//         url: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
-//         webp400: String(firstVariantImage.webp400 ?? "") || null,
-//         webp800: String(firstVariantImage.webp800 ?? "") || null,
-//         webp1200: String(firstVariantImage.webp1200 ?? "") || null,
-//       },
-//       1200,
-//     ) || null
-//     : null;
+  const plainDescription = (
+    product.shortDescription ||
+    product.description ||
+    ""
+  )
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const image =
+    normalizeVariants(
+      product.variants as Parameters<typeof normalizeVariants>[0],
+    )[0]?.images[0] || null;
 
-//   const description =
-//     product.shortDescription?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ||
-//     undefined;
-
-//   return getProductPageMetadata(name, {
-//     slug: product.productSlug || slug,
-//     description,
-//     image,
-//   });
-// }
+  return getProductPageMetadata(product.productName, {
+    slug: product.productSlug || slug,
+    description: plainDescription || undefined,
+    image,
+  });
+}
 
 export default async function ProductDetailPage({
   params,
@@ -294,7 +293,7 @@ export default async function ProductDetailPage({
       inStock: primaryVariant ? Number(primaryVariant.stock) > 0 : undefined,
       path: productPath,
       ratingValue: averageRating,
-      reviewCount: reviewList.length,
+      reviewCount: validRatings.length,
     }),
     getBreadcrumbSchema([
       { name: "Home", path: "/" },

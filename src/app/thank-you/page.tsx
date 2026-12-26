@@ -4,8 +4,8 @@ import { OrderSuccessContent } from "@/components/cart/OrderSuccessContent";
 import { NOINDEX_ROBOTS, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Thank You | Vrindavan Rasa",
-  description: "Thank you for your order with Vrindavan Rasa.",
+  title: "Thank You | Vrindavan Tattva",
+  description: "Thank you for your order with Vrindavan Tattva.",
   path: "/thank-you",
   robots: NOINDEX_ROBOTS,
 });
