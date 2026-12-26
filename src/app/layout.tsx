@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   description: home.description,
   keywords: home.keywords,
   applicationName: SITE_NAME,
+  verification: {
+    google: "MUyTx734MUeeGJ5VTqb8oA1qqGP04mgI2FWAOZbaQGE",
+  },
   other: {
     "google-adsense-account": "ca-pub-9990901854032867",
   },
