@@ -739,8 +739,8 @@
     padding: 0 4px;
     border: 2px solid #fffdf8;
     border-radius: 999px;
-    background: var(--vt-kumkum);
-    color: #fff;
+    background: var(--vt-gold);
+    color: var(--vt-ink);
     font-size: 0.6rem;
     font-weight: 800;
     line-height: 14px;

@@ -15,7 +15,7 @@
   --vt-gold: #ebbd3a;
   --vt-gold-soft: #f7e2a1;
   --vt-gold-ink: #845c00;
-  --vt-kumkum: #b3261e;
+  --vt-kumkum: var(--vt-gold-ink);
   --vt-peacock: #2b328c;
   --vt-ivory: #fbf7ee;
   --vt-paper: #f4ecdb;
@@ -407,8 +407,8 @@
 :is(.vt-home, .vt-cards) .product-card .badge--sale {
   padding: 0.38rem 0.6rem;
   border-radius: 999px;
-  background: var(--vt-kumkum);
-  color: #fff;
+  background: var(--vt-gold);
+  color: var(--vt-ink);
 }
 
 :is(.vt-home, .vt-cards) .product-card .add-to-cart-container {
@@ -694,8 +694,8 @@
   right: 0.85rem;
   padding: 0.42rem 0.75rem;
   border-radius: 999px;
-  background: var(--vt-kumkum);
-  color: #fff;
+  background: var(--vt-gold);
+  color: var(--vt-ink);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
