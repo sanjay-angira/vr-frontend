@@ -97,10 +97,10 @@ export async function Footer() {
               <li>
                 <Mail size={16} />
                 <a
-                  href="mailto:vrindavanrasa@gmail.com"
+                  href="mailto:vrindavanTattva@gmail.com"
                   className="footer-link"
                 >
-                  vrindavanrasa@gmail.com
+                  vrindavanTattva@gmail.com
                 </a>
               </li>
               <li>
@@ -129,7 +129,7 @@ export async function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Vrindavan Rasa. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Vrindavan Tattva. All rights reserved.</p>
           <div className="footer-razorpay" title="Payments by Razorpay">
             <Image
               src={razorpayLogo}
