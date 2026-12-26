@@ -486,7 +486,7 @@ export function AllProducts({
               title={categoryTitle}
             />
           ) : (
-            <h1 className="vt-title">
+            <h1 className="vt-title vt-shop-head__title--nowrap">
               {isCategoryPage ? (
                 categoryTitle
               ) : (

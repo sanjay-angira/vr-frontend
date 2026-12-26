@@ -44,7 +44,7 @@ export function StoreCatalogHeadingSkeleton({
 }: StoreCatalogHeadingSkeletonProps) {
   return (
     <h1
-      className="vt-title vt-shop-head__title store-catalog-skeleton__title store-skeleton-shimmer"
+      className="vt-title vt-shop-head__title vt-shop-head__title--nowrap store-catalog-skeleton__title store-skeleton-shimmer"
       aria-hidden="true"
     >
       {fullPage ? (

@@ -121,6 +121,10 @@
   text-wrap: balance;
 }
 
+.vt-shop .vt-shop-head__title--nowrap {
+  white-space: nowrap;
+}
+
 .vt-shop-head__search {
   display: flex;
   flex-wrap: wrap;
