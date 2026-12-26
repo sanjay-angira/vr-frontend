@@ -78,7 +78,7 @@ const nextConfig: NextConfig = {
       // Browsers often request /favicon.ico by default
       { source: "/favicon.ico", destination: "/logo/logo.svg" },
       // Old OG path 404'd on production and broke WhatsApp/Facebook previews
-      { source: "/og-image.jpg", destination: "/logo/logo.svg" },
+      { source: "/og-image.png", destination: "/logo/logo.svg" },
     ];
   },
 };

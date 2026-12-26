@@ -25,7 +25,7 @@ export function getOrganizationSchema(): JsonLdObject {
     name: getSiteName(),
     url: getSiteUrl(),
     logo: abs("/logo/logo.svg"),
-    image: abs("/images/og-image.jpg"),
+    image: abs("/images/og-image.png"),
     description: SEO_PAGES.home.description,
   };
 }
