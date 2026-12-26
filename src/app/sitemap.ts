@@ -246,7 +246,7 @@ async function loadFromSitemapApi(): Promise<{
   const { data: payload, error } =
     await fetchJson<SitemapApiPayload>("customer/sitemap");
 
-  if (!payload?.data) {
+  if (payload?.success === false || !payload?.data) {
     if (error) {
       console.error("[sitemap] Lightweight sitemap API failed:", error);
     }
@@ -254,9 +254,9 @@ async function loadFromSitemapApi(): Promise<{
   }
 
   return {
-    products: mapSlugRows(payload.data.products, ["slug"]),
+    products: mapSlugRows(payload.data.products, ["slug", "productSlug"]),
     blogs: mapSlugRows(payload.data.blogs, ["slug"]),
-    categories: mapSlugRows(payload.data.categories, ["slug"]),
+    categories: mapSlugRows(payload.data.categories, ["slug", "categorySlug"]),
   };
 }
 
@@ -300,13 +300,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const fromApi = await loadFromSitemapApi();
-    const sources =
-      fromApi &&
-      (fromApi.products.length > 0 ||
-        fromApi.blogs.length > 0 ||
-        fromApi.categories.length > 0)
-        ? fromApi
-        : await loadFromLegacyEndpoints();
+    const hasMissingSections =
+      !fromApi ||
+      fromApi.products.length === 0 ||
+      fromApi.blogs.length === 0 ||
+      fromApi.categories.length === 0;
+    const legacy = hasMissingSections
+      ? await loadFromLegacyEndpoints()
+      : null;
+    const sources = {
+      products: fromApi?.products.length
+        ? fromApi.products
+        : legacy?.products ?? [],
+      blogs: fromApi?.blogs.length ? fromApi.blogs : legacy?.blogs ?? [],
+      categories: fromApi?.categories.length
+        ? fromApi.categories
+        : legacy?.categories ?? [],
+    };
 
     if (
       sources.products.length === 0 &&
